@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>heheheh</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 50%, #ffd6e4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      overflow: hidden;
+    }
+
+    /* Floating coffee beans background */
+    .beans {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bean {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.15;
+      animation: floatBean linear infinite;
+    }
+
+    @keyframes floatBean {
+      from { transform: translateY(110vh) rotate(0deg); opacity: 0.1; }
+      10% { opacity: 0.2; }
+      90% { opacity: 0.2; }
+      to   { transform: translateY(-10vh) rotate(360deg); opacity: 0.1; }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 248, 240, 0.96);
+      border-radius: 24px;
+      padding: 52px 56px 48px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45), 0 4px 16px rgba(0,0,0,0.2);
+      max-width: 460px;
+      width: 90vw;
+      animation: cardIn 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    @keyframes cardIn {
+      from { transform: scale(0.7) translateY(40px); opacity: 0; }
+      to   { transform: scale(1) translateY(0);      opacity: 1; }
+    }
+
+    .cup {
+      font-size: 5rem;
+      display: block;
+      margin-bottom: 12px;
+      animation: steam 3s ease-in-out infinite;
+    }
+
+    @keyframes steam {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%       { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: #3b1f0a;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      color: #7a5033;
+      font-size: 1rem;
+      margin-bottom: 36px;
+      font-style: italic;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 14px 36px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      font-weight: bold;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #c0622a, #8b3a0f);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(139,58,15,0.45);
+    }
+    .btn-yes:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 24px rgba(139,58,15,0.6);
+    }
+    .btn-yes:active { transform: scale(0.97); }
+
+    .btn-no {
+      background: #e8d8c8;
+      color: #7a5033;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      position: fixed;
+      z-index: 999;
+      transition: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .celebrate-gif {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── Date/Time picker screen ── */
+    #picker-screen {
+      display: none;
+      animation: fadeIn 0.5s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    #picker-screen h2 {
+      font-size: 1.5rem;
+      color: #3b1f0a;
+      margin-bottom: 8px;
+    }
+
+    #picker-screen p {
+      color: #7a5033;
+      font-style: italic;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #5c3317;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #d9b896;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: #3b1f0a;
+      background: #fdf6ee;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #c0622a;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    .radio-option {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .radio-option input[type="radio"] {
+      display: none;
+    }
+
+    .radio-box {
+      display: block;
+      padding: 12px 10px;
+      border: 2px solid #d9b896;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #5c3317;
+      background: #fdf6ee;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .radio-option input[type="radio"]:checked + .radio-box {
+      border-color: #c0622a;
+      background: #fdeede;
+      color: #3b1f0a;
+      font-weight: bold;
+    }
+
+    .btn-confirm {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #c0622a, #8b3a0f);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 4px 18px rgba(139,58,15,0.45);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-confirm:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 24px rgba(139,58,15,0.6);
+    }
+
+    /* ── Confirmation screen ── */
+    #confirm-screen {
+      display: none;
+      animation: fadeIn 0.5s ease both;
+    }
+    #confirm-screen .big-emoji {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    #confirm-screen h2 {
+      font-size: 1.6rem;
+      color: #3b1f0a;
+      margin-bottom: 10px;
+    }
+    #confirm-screen p {
+      color: #7a5033;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    #confirm-screen .date-display {
+      background: #f5e8d6;
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin: 20px 0;
+      color: #5c3317;
+      font-size: 1.05rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background beans -->
+  <div class="beans" id="beans"></div>
+
+  <div class="card" id="card">
+
+    <!-- ── Ask screen ── -->
+    <div id="ask-screen">
+      <span class="cup">☕</span>
+      <h1>Would you be interested in getting a cup of coffee with me?</h1>
+      <div class="btn-group">
+        <button class="btn btn-yes" id="btn-yes">Yes! ☕</button>
+        <div id="no-spacer" class="btn" style="visibility:hidden;pointer-events:none;">No</div>
+      </div>
+    </div>
+
+    <!-- ── Date/time picker screen ── -->
+    <div id="picker-screen">
+      <img src="https://media.tenor.com/ws2jvksSVHEAAAAM/cat-cat-thumbs-up.gif" alt="thumbs up cat" class="celebrate-gif" />
+      <h2>Ayyannnn! Pick a time!</h2>
+      <p>When works best for you?</p>
+
+      <div class="form-group">
+        <label for="date-input">Date</label>
+        <select id="date-input">
+          <option value="">-- Pick a day --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="time-input">Time</label>
+        <select id="time-input">
+          <option value="">-- Pick a time --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>How should we meet?</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="meetup" value="pickup" />
+            <span class="radio-box">🚗 Pick you up</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="meetup" value="meet" />
+            <span class="radio-box">📍 Meet there</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="place-input">Favourite café or location (optional)</label>
+        <input type="text" id="place-input" placeholder="e.g. The Corner Brew" />
+      </div>
+
+      <button class="btn-confirm" id="btn-confirm">Lock it in! 🎉</button>
+    </div>
+
+    <!-- ── Confirmation screen ── -->
+    <div id="confirm-screen">
+      <span class="big-emoji">💌</span>
+      <h2>It's set!</h2>
+      <div class="date-display" id="date-display"></div>
+      <p>Can't wait. ☕✨</p>
+    </div>
+
+  </div>
+
+  <!-- No button lives outside the card so position:fixed is viewport-relative -->
+  <button class="btn btn-no" id="btn-no">No</button>
+
+  <script>
+    // ── Floating beans ──────────────────────────────────────────────
+    const beansEl = document.getElementById('beans');
+    const EMOJIS = ['☕','☕','🫘','🫘','☕'];
+    for (let i = 0; i < 22; i++) {
+      const b = document.createElement('span');
+      b.classList.add('bean');
+      b.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      b.style.left = Math.random() * 100 + 'vw';
+      b.style.animationDuration = (10 + Math.random() * 18) + 's';
+      b.style.animationDelay    = (-Math.random() * 20) + 's';
+      b.style.fontSize = (0.9 + Math.random() * 1.4) + 'rem';
+      beansEl.appendChild(b);
+    }
+
+    // ── Screens ─────────────────────────────────────────────────────
+    const askScreen     = document.getElementById('ask-screen');
+    const pickerScreen  = document.getElementById('picker-screen');
+    const confirmScreen = document.getElementById('confirm-screen');
+
+    function show(el) {
+      [askScreen, pickerScreen, confirmScreen].forEach(s => s.style.display = 'none');
+      el.style.display = 'block';
+    }
+
+    // ── "No" button — sits still, jumps away when cursor gets close ──
+    const btnNo  = document.getElementById('btn-no');
+    const btnYes = document.getElementById('btn-yes');
+
+    const MARGIN    = 24;
+    const FLEE_DIST = 200;
+
+    let noX = -9999, noY = -9999; // tracked separately — never read style.*
+    let mouseX = -9999, mouseY = -9999;
+
+    function setNoPos(x, y) {
+      noX = x; noY = y;
+      btnNo.style.left = x + 'px';
+      btnNo.style.top  = y + 'px';
+    }
+
+    // Place over the spacer so No looks like it's in the natural flow
+    const noSpacer = document.getElementById('no-spacer');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const r = noSpacer.getBoundingClientRect();
+      btnNo.style.width  = r.width  + 'px';
+      btnNo.style.height = r.height + 'px';
+      setNoPos(r.left, r.top);
+    }));
+
+    function randomSpot() {
+      const w = btnNo.offsetWidth  || 80;
+      const h = btnNo.offsetHeight || 44;
+      return {
+        x: MARGIN + Math.random() * (window.innerWidth  - w - MARGIN * 2),
+        y: MARGIN + Math.random() * (window.innerHeight - h - MARGIN * 2),
+      };
+    }
+
+    function checkFlee() {
+      if (btnNo.style.display === 'none') return;
+      const w = btnNo.offsetWidth  || 80;
+      const h = btnNo.offsetHeight || 44;
+      const dist = Math.hypot(mouseX - (noX + w / 2), mouseY - (noY + h / 2));
+      if (dist < FLEE_DIST) {
+        let spot;
+        do { spot = randomSpot(); }
+        while (Math.hypot(mouseX - (spot.x + w / 2), mouseY - (spot.y + h / 2)) < FLEE_DIST);
+        setNoPos(spot.x, spot.y);
+      }
+    }
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      checkFlee();
+    });
+
+    // ── Yes button ───────────────────────────────────────────────────
+    btnYes.addEventListener('click', () => {
+      btnNo.style.display = 'none';
+      show(pickerScreen);
+    });
+
+    // Populate date dropdown — this Friday and Saturday
+    const dateSelect = document.getElementById('date-input');
+    const now = new Date();
+    const dayOfWeek = now.getDay(); // 0=Sun … 6=Sat
+    const daysToFriday = (5 - dayOfWeek + 7) % 7 || 7;
+    [daysToFriday, daysToFriday + 1].forEach((offset, i) => {
+      const d = new Date(now);
+      d.setDate(now.getDate() + offset);
+      const label = (i === 0 ? 'This Friday' : 'This Saturday') + ' — ' +
+        d.toLocaleDateString([], { month: 'long', day: 'numeric' });
+      const val = d.toISOString().split('T')[0];
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = label;
+      dateSelect.appendChild(opt);
+    });
+
+    // Populate time dropdown — 4:30 PM to 7:00 PM in 30-min steps
+    const timeSelect = document.getElementById('time-input');
+    const timeSlots = ['16:30','17:00','17:30','18:00','18:30','19:00'];
+    timeSlots.forEach(t => {
+      const label = new Date(`2000-01-01T${t}`).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.textContent = label;
+      timeSelect.appendChild(opt);
+    });
+
+    // ── Confirm button ───────────────────────────────────────────────
+    document.getElementById('btn-confirm').addEventListener('click', () => {
+      const dateVal  = document.getElementById('date-input').value;
+      const timeVal  = document.getElementById('time-input').value;
+      const placeVal = document.getElementById('place-input').value.trim();
+
+      const meetupVal = document.querySelector('input[name="meetup"]:checked')?.value;
+
+      if (!dateVal || !timeVal) {
+        alert('Please pick a date and time first! ☕');
+        return;
+      }
+
+      const d = new Date(dateVal + 'T' + timeVal);
+      const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+      const dateStr = d.toLocaleDateString(undefined, opts);
+      const timeStr = d.toLocaleTimeString(undefined, { hour:'2-digit', minute:'2-digit' });
+
+      let display = `📅 ${dateStr} at ${timeStr}`;
+      if (meetupVal === 'pickup') display += '\n🚗 I\'ll pick you up!';
+      else if (meetupVal === 'meet') display += '\n📍 Meet there';
+      if (placeVal) display += ` — ${placeVal}`;
+
+      document.getElementById('date-display').textContent = display;
+      show(confirmScreen);
+    });
+  </script>
+</body>
+</html>
